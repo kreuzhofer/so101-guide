@@ -24,6 +24,26 @@ export LEADER_PORT=/dev/so101_leader
 export FOLLOWER_ID=follower_01
 export LEADER_ID=leader_01
 
+# Cameras (chapter 8). Set the three paths in env.local.sh to the stable
+# /dev/v4l/by-path/... names of your cameras; the numbers below are only placeholders.
+export WRIST_CAM=/dev/video0
+export TOP_CAM=/dev/video2
+export SIDE_CAM=/dev/video4
+export CAM_WIDTH=640
+export CAM_HEIGHT=480
+export CAM_FPS=30
+
 if [ -f "$SO101_HOME/env.local.sh" ]; then
   source "$SO101_HOME/env.local.sh"
 fi
+
+# Camera set used by recording, training and rollout. Built after env.local.sh so
+# that local camera paths are picked up. Remove a camera here and in every dataset
+# consistently, or not at all.
+so101_cam() {
+  printf '%s: {type: opencv, index_or_path: "%s", width: %s, height: %s, fps: %s, fourcc: MJPG}' \
+    "$1" "$2" "$CAM_WIDTH" "$CAM_HEIGHT" "$CAM_FPS"
+}
+CAMERAS="{ $(so101_cam wrist "$WRIST_CAM"), $(so101_cam top "$TOP_CAM"), $(so101_cam side "$SIDE_CAM") }"
+export CAMERAS
+unset -f so101_cam

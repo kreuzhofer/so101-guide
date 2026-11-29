@@ -1,5 +1,5 @@
 site_name: SO-101 Field Guide
-site_description: Build, wire, calibrate and teleoperate an SO-101 leader/follower pair on an NVIDIA DGX Spark.
+site_description: Build, calibrate and teleoperate an SO-101 leader/follower pair on an NVIDIA DGX Spark, then record data and train policies for it.
 docs_dir: docs
 site_dir: site
 use_directory_urls: false
@@ -23,8 +23,14 @@ nav:
   - 7. Follow-me demo: 07-follow-me.md
   - 8. Cameras: 08-cameras.md
   - 9. Troubleshooting: 09-troubleshooting.md
-  - 10. Next steps: 10-next-steps.md
-  - Command reference: 11-reference.md
+  - 10. Gripper upgrades: 10-gripper.md
+  - 11. Task kit and workcell: 11-task-kit.md
+  - 12. Record demonstrations: 12-recording.md
+  - 13. Train a policy: 13-training.md
+  - 14. Run and evaluate: 14-evaluation.md
+  - 15. Improve the policy: 15-improving.md
+  - 16. Roadmap: 16-roadmap.md
+  - Command reference: reference.md
 
 markdown_extensions:
   - admonition
