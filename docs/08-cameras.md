@@ -93,9 +93,9 @@ A 44 × 42 mm plate holds the 32 × 32 mm board on four bosses, with the lens th
 
 | File | Use |
 | --- | --- |
-| `hardware/arca-camera-mount/so101_arca_camera_mount.stl` / `.3mf` | For the slicer |
-| `hardware/arca-camera-mount/so101_arca_camera_mount.step` | For other CAD programs |
-| `hardware/arca-camera-mount/so101_arca_camera_mount.sc` | SolidCraft source with all sizes as parameters |
+| [`hardware/arca-camera-mount/so101_arca_camera_mount.stl`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/arca-camera-mount/so101_arca_camera_mount.stl) / [`.3mf`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/arca-camera-mount/so101_arca_camera_mount.3mf) | For the slicer |
+| [`hardware/arca-camera-mount/so101_arca_camera_mount.step`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/arca-camera-mount/so101_arca_camera_mount.step) | For other CAD programs |
+| [`hardware/arca-camera-mount/so101_arca_camera_mount.sc`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/arca-camera-mount/so101_arca_camera_mount.sc) | SolidCraft source with all sizes as parameters |
 
 **Print:** PLA or PETG, standing on the dovetail as in the file, no supports. Use 4 perimeters and about 40 % infill: the clamp presses on the dovetail flanks.
 
@@ -149,7 +149,7 @@ export SIDE_CAM=/dev/v4l/by-path/platform-…-usb-0:2:1.0-video-index0
 
 The path names the physical port, so each camera must stay in its port from now on. Label the cables.
 
-`env.sh` builds the variable `CAMERAS` from these three paths, with 640 × 480, 30 frames per second and MJPEG. Every recording, training and rollout command in this guide passes `--robot.cameras="$CAMERAS"`, so all of them use the same camera set. Check it:
+[`env.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/env.sh) builds the variable `CAMERAS` from these three paths, with 640 × 480, 30 frames per second and MJPEG. Every recording, training and rollout command in this guide passes `--robot.cameras="$CAMERAS"`, so all of them use the same camera set. Check it:
 
 ```bash
 source ~/so101-guide/env.sh
