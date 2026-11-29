@@ -70,7 +70,7 @@ The download is several gigabytes because it includes PyTorch with CUDA. The tra
 
 ## The settings file
 
-All later commands use four variables. The repository's `env.sh` sets them and activates the Python environment:
+All later commands use four variables. The repository's [`env.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/env.sh) sets them and activates the Python environment:
 
 ```bash
 export FOLLOWER_PORT=/dev/so101_follower
@@ -88,7 +88,7 @@ source ~/so101-guide/env.sh
 The two port names do not exist yet. Chapter 3 creates them. The two IDs are names you choose; LeRobot stores each arm's calibration under its ID, so keep them unchanged.
 
 !!! note "Changing a value on one machine"
-    Do not edit `env.sh` for a local difference. Create `~/so101-guide/env.local.sh` with the `export` lines you want to change. It is loaded last and is not tracked by git.
+    Do not edit [`env.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/env.sh) for a local difference. Create `~/so101-guide/env.local.sh` with the `export` lines you want to change. It is loaded last and is not tracked by git.
 
 ## Allow access to serial ports
 

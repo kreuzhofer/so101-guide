@@ -27,7 +27,7 @@ Stage 2 does not need language: which bucket is right follows from what the obje
 
 The objects differ in **shape and colour**, so the cameras can tell them apart from any angle. Every object has a pair of parallel faces 30 mm or less apart, so the stock jaw can close on it. The ring can also be picked by its wall.
 
-**Files:** `hardware/task-kit/stl/` for the slicer, `hardware/task-kit/step/` for CAD, and `hardware/task-kit/task_kit.py` to change sizes.
+**Files:** [`hardware/task-kit/stl/`](https://github.com/kreuzhofer/so101-guide/tree/main/hardware/task-kit/stl) for the slicer, [`hardware/task-kit/step/`](https://github.com/kreuzhofer/so101-guide/tree/main/hardware/task-kit/step) for CAD, and [`hardware/task-kit/task_kit.py`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/task-kit/task_kit.py) to change sizes.
 
 **Printing:**
 

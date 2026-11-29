@@ -16,7 +16,7 @@ source ~/so101-guide/env.sh
 | `LEADER_ID` | `leader_01` | Name of the leader's calibration |
 | `WRIST_CAM`, `TOP_CAM`, `SIDE_CAM` | set in `env.local.sh` | Stable `/dev/v4l/by-path/…` names of the three cameras |
 | `CAM_WIDTH`, `CAM_HEIGHT`, `CAM_FPS` | `640`, `480`, `30` | Camera mode |
-| `CAMERAS` | built by `env.sh` | The camera set passed to `--robot.cameras` |
+| `CAMERAS` | built by [`env.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/env.sh) | The camera set passed to `--robot.cameras` |
 | `HF_USER` | set in `env.local.sh` | Your Hugging Face user name |
 
 ## Joints and IDs
@@ -161,13 +161,13 @@ lerobot-rollout --strategy.type=base     --policy.path=${HF_USER}/act-so101-sort
 
 | Path | Content |
 | --- | --- |
-| `~/so101-guide/` | Clone of this guide's repository |
+| [`~/so101-guide/`](https://github.com/kreuzhofer/so101-guide) | Clone of this guide's repository |
 | `~/so101-guide/.venv/` | Python environment with LeRobot 0.7.0, not tracked by git |
-| `~/so101-guide/env.sh` | Activates the environment and sets the four variables |
+| [`~/so101-guide/env.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/env.sh) | Activates the environment and sets the four variables |
 | `~/so101-guide/env.local.sh` | Optional local overrides, not tracked by git |
-| `~/so101-guide/follow-me.sh` | Demo script |
-| `~/so101-guide/hardware/` | Printable gripper pads and task kit, with sources |
-| `~/so101-guide/lab/` | Lab notebook: research notes and run logs, not part of the site |
+| [`~/so101-guide/follow-me.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/follow-me.sh) | Demo script |
+| [`~/so101-guide/hardware/`](https://github.com/kreuzhofer/so101-guide/tree/main/hardware) | Printable gripper pads and task kit, with sources |
+| [`~/so101-guide/lab/`](https://github.com/kreuzhofer/so101-guide/tree/main/lab) | Lab notebook: research notes and run logs, not part of the site |
 | `~/so101-guide/outputs/train/` | Training runs and checkpoints, not tracked by git |
 | `~/.cache/huggingface/lerobot/<user>/<dataset>/` | Local copies of datasets |
 | `~/so101-guide/calibration-backup/` | Copy of the calibration files, not tracked by git |

@@ -77,7 +77,7 @@ The same check also compares firmware versions. If it reports different firmware
 | Follower | `~/.cache/huggingface/lerobot/calibration/robots/so_follower/follower_01.json` |
 | Leader | `~/.cache/huggingface/lerobot/calibration/teleoperators/so_leader/leader_01.json` |
 
-The file name is the ID from `env.sh`. If you later use a different ID, LeRobot finds no file and asks you to calibrate again.
+The file name is the ID from [`env.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/env.sh). If you later use a different ID, LeRobot finds no file and asks you to calibrate again.
 
 Back up both files:
 
