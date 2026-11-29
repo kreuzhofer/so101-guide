@@ -114,6 +114,47 @@ sudo apt install -y cmake build-essential python3-dev pkg-config libevdev-dev \
 
 The environment is not active. Run `source ~/so101-guide/env.sh` in every new terminal.
 
+## Cameras and recording
+
+### No space left on device when opening a camera
+
+The message comes from the USB bandwidth reservation, not from the disk. Too many cameras share one USB controller at a mode it cannot carry.
+
+- Make sure every camera uses MJPEG: `fourcc: MJPG` is part of `$CAMERAS`.
+- Move one camera to another USB-C port of the Spark.
+- Lower `CAM_FPS` or the resolution in `env.local.sh` as a last resort, and keep the new values for all recordings of the task.
+
+### A camera shows the wrong view or is missing after a reboot
+
+The numeric `/dev/videoN` names changed. Use the `/dev/v4l/by-path/` names from [chapter 8](08-cameras.md#give-each-camera-a-stable-name), and keep each camera in its port.
+
+### Images freeze or all USB devices disconnect during a long session
+
+Check `sudo dmesg | grep -iE "usb.*(reset|disconnect)"`. Install all system updates, spread the cameras over several ports, and repeat the soak test from [chapter 8](08-cameras.md#run-a-soak-test).
+
+### Arrow keys do nothing during recording
+
+Over SSH or on a Wayland desktop the global keyboard listener cannot capture keys. Use the letters in the terminal that runs the command: `n` next, `r` re-record, `q` quit.
+
+## Training and rollout
+
+### Training is very slow
+
+- `lerobot-info` must report CUDA support.
+- `python -c "import torchcodec"` must work; without it, video decoding falls back to a much slower library.
+- The Spark is several times slower per step than a large desktop GPU. Move longer runs to a training machine (chapter 13).
+
+### The policy does nothing sensible on the real arm
+
+- Same cameras, camera names and resolution as in the dataset? `--robot.cameras="$CAMERAS"` in both commands ensures this.
+- Same `--robot.id` as during recording, so that the same calibration is used?
+- Did a camera move since recording? Even a few centimetres can break a small policy.
+- Was the gripper changed after recording? See [chapter 10](10-gripper.md).
+
+### Merging datasets fails with a feature mismatch
+
+All parts of a merge need the same cameras, frame rate and robot type. DAgger datasets have an extra `intervention` column; remove it first ([chapter 15](15-improving.md#merge-and-train-again)).
+
 ## Where to ask
 
 - The LeRobot [Discord](https://discord.com/invite/s3KuuzsPFb) has active channels for the SO-101.

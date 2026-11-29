@@ -1,0 +1,733 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pad_t",
+    "expression": "1.5 mm",
+    "comment": "pad thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_d",
+    "expression": "1.2 mm",
+    "comment": "locating pin diameter (jaw holes are 1.5 mm, drilled at an angle)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "pin_h",
+    "expression": "0.8 mm",
+    "comment": "locating pin length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_d",
+    "expression": "0.5 mm",
+    "comment": "groove depth on the gripping face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_w",
+    "expression": "0.8 mm",
+    "comment": "groove width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "groove_pitch",
+    "expression": "2.5 mm",
+    "comment": "groove spacing"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Pad_F1_Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      10.49,
+      0
+     ],
+     [
+      9.85,
+      2.14
+     ],
+     [
+      9.29,
+      4.56
+     ],
+     [
+      8.82,
+      7.01
+     ],
+     [
+      8.11,
+      11.95
+     ],
+     [
+      7.4,
+      19.15
+     ],
+     [
+      -7.4,
+      19.15
+     ],
+     [
+      -8.11,
+      11.95
+     ],
+     [
+      -8.82,
+      7.01
+     ],
+     [
+      -9.29,
+      4.56
+     ],
+     [
+      -9.85,
+      2.14
+     ],
+     [
+      -10.49,
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l5",
+     "l6",
+     "l7",
+     "l8",
+     "l9",
+     "l10",
+     "l11",
+     "l12"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "pad_t",
+    "operation": "new",
+    "name": "Pad_F1",
+    "body_name": "Pad_F1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     0,
+     5.75,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_F1"
+    ],
+    "name": "Pad_F1_Pin1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     0,
+     16.43,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_F1"
+    ],
+    "name": "Pad_F1_Pin2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Pad_F2_Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      31.36,
+      0
+     ],
+     [
+      29.95,
+      19.16
+     ],
+     [
+      18.05,
+      19.16
+     ],
+     [
+      16.64,
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "l1",
+     "l2",
+     "l3",
+     "l4"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "pad_t",
+    "operation": "new",
+    "name": "Pad_F2",
+    "body_name": "Pad_F2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     24,
+     6.81,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_F2"
+    ],
+    "name": "Pad_F2_Pin1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     24,
+     17.47,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_F2"
+    ],
+    "name": "Pad_F2_Pin2"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Pad_F3_Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      46.9,
+      0
+     ],
+     [
+      46.4,
+      4.76
+     ],
+     [
+      45.67,
+      9.5
+     ],
+     [
+      36.33,
+      9.5
+     ],
+     [
+      35.6,
+      4.76
+     ],
+     [
+      35.1,
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l5",
+     "l6"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "pad_t",
+    "operation": "new",
+    "name": "Pad_F3",
+    "body_name": "Pad_F3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     41,
+     4.73,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_F3"
+    ],
+    "name": "Pad_F3_Pin1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Pad_M1_Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      69.61,
+      0
+     ],
+     [
+      69.1,
+      2.24
+     ],
+     [
+      68.33,
+      6.84
+     ],
+     [
+      67.55,
+      13.78
+     ],
+     [
+      65.88,
+      36.75
+     ],
+     [
+      54.12,
+      36.75
+     ],
+     [
+      52.45,
+      13.78
+     ],
+     [
+      51.67,
+      6.84
+     ],
+     [
+      50.9,
+      2.24
+     ],
+     [
+      50.39,
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l5",
+     "l6",
+     "l7",
+     "l8",
+     "l9",
+     "l10"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "pad_t",
+    "operation": "new",
+    "name": "Pad_M1",
+    "body_name": "Pad_M1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     60,
+     7.98,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_M1"
+    ],
+    "name": "Pad_M1_Pin1"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     60,
+     18.02,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_M1"
+    ],
+    "name": "Pad_M1_Pin2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     60,
+     28.03,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_M1"
+    ],
+    "name": "Pad_M1_Pin3"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     60,
+     34.03,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_M1"
+    ],
+    "name": "Pad_M1_Pin4"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Pad_M2_Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      83.83,
+      0
+     ],
+     [
+      83.34,
+      4.77
+     ],
+     [
+      82.62,
+      9.5
+     ],
+     [
+      73.38,
+      9.5
+     ],
+     [
+      72.66,
+      4.77
+     ],
+     [
+      72.17,
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l5",
+     "l6"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "pad_t",
+    "operation": "new",
+    "name": "Pad_M2",
+    "body_name": "Pad_M2"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "diameter": "pin_d",
+    "height": "pin_h",
+    "base": [
+     78,
+     4.76,
+     "pad_t"
+    ],
+    "operation": "join",
+    "targets": [
+     "Pad_M2"
+    ],
+    "name": "Pad_M2_Pin1"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "Pad_M3_Sketch"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      96.53,
+      0
+     ],
+     [
+      96.0,
+      2.38
+     ],
+     [
+      95.2,
+      4.93
+     ],
+     [
+      94.66,
+      6.16
+     ],
+     [
+      93.96,
+      7.32
+     ],
+     [
+      93.53,
+      7.85
+     ],
+     [
+      93.02,
+      8.29
+     ],
+     [
+      92.6,
+      8.46
+     ],
+     [
+      91.4,
+      8.46
+     ],
+     [
+      90.98,
+      8.29
+     ],
+     [
+      90.47,
+      7.85
+     ],
+     [
+      90.04,
+      7.32
+     ],
+     [
+      89.34,
+      6.16
+     ],
+     [
+      88.8,
+      4.93
+     ],
+     [
+      88.0,
+      2.38
+     ],
+     [
+      87.47,
+      0
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.constraint.fix",
+   "params": {
+    "entities": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l5",
+     "l6",
+     "l7",
+     "l8",
+     "l9",
+     "l10",
+     "l11",
+     "l12",
+     "l13",
+     "l14",
+     "l15",
+     "l16"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "pad_t",
+    "operation": "new",
+    "name": "Pad_M3",
+    "body_name": "Pad_M3"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "length": 111.02,
+    "width": "groove_w",
+    "height": "2*groove_d",
+    "center": [
+     43.02,
+     1.25,
+     0
+    ],
+    "operation": "cut",
+    "name": "Groove"
+   }
+  },
+  {
+   "command": "solid.pattern.rectangular",
+   "params": {
+    "features": [
+     "Groove"
+    ],
+    "dir1": [
+     0,
+     1,
+     0
+    ],
+    "count1": 14,
+    "spacing1": "groove_pitch",
+    "name": "Grooves"
+   }
+  }
+ ]
+}

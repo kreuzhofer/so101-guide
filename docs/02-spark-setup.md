@@ -19,7 +19,7 @@ nvidia-smi --query-gpu=name,driver_version --format=csv
 | NVIDIA driver | 580.65 or newer | The default PyTorch build for Linux needs at least this driver. |
 | Python | any | The environment below brings its own Python 3.12. |
 
-If the driver is older than 580.65, update the Spark's system software first. The follow-me demo works without the GPU, so you can also continue and fix this before chapter 10.
+If the driver is older than 580.65, update the Spark's system software first. The follow-me demo works without the GPU, so you can also continue and fix this before chapter 13.
 
 ## Install system packages
 
@@ -63,7 +63,7 @@ The two extras are all you need for this guide:
 - `core_scripts` adds the tools for calibration, teleoperation, recording and visualisation.
 - `feetech` adds the driver for the STS3215 servos.
 
-The download is several gigabytes because it includes PyTorch with CUDA. The training extras are added in chapter 10.
+The download is several gigabytes because it includes PyTorch with CUDA. The training extras are added in chapter 12.
 
 !!! note "Why a pinned version"
     LeRobot changes quickly and command names have changed between releases. This guide matches 0.7.0. Upgrade deliberately, not by accident.
@@ -132,7 +132,7 @@ lerobot-teleoperate --help | head -5
 Each should print a usage text and not an import error.
 
 !!! warning "If CUDA shows False"
-    Check the driver version first. If the driver is new enough, see [Troubleshooting](09-troubleshooting.md#pytorch-does-not-see-the-gpu). You do not need the GPU before chapter 10.
+    Check the driver version first. If the driver is new enough, see [Troubleshooting](09-troubleshooting.md#pytorch-does-not-see-the-gpu). You do not need the GPU before chapter 13.
 
 ## Checklist
 

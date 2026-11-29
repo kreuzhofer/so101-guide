@@ -1,6 +1,6 @@
 # SO-101 Field Guide
 
-From a box of servos to a follower arm that mirrors your hand, on an NVIDIA DGX Spark. No AI is involved until the last chapter.
+From a box of servos to a follower arm that mirrors your hand, and then to a policy that sorts objects on its own, all driven from an NVIDIA DGX Spark. Part 1 builds the arms and involves no AI. Part 2 records demonstrations and trains policies.
 
 <div class="arms" markdown>
 <figure markdown>
@@ -19,8 +19,10 @@ From a box of servos to a follower arm that mirrors your hand, on an NVIDIA DGX 
 - A DGX Spark with LeRobot installed, verified and talking to both arms.
 - Both arms calibrated, with the calibration backed up.
 - A one-line command that starts the follow-me demo: you move the leader, the follower copies it.
+- A training workcell with an upgraded gripper, a printed task kit and three cameras.
+- A recorded dataset, a trained policy, a fixed test that measures it, and a loop to improve it.
 
-## The route
+## Part 1: build the arms
 
 Do the chapters in order. The servo IDs in chapter 4 are much easier to set **before** the servos are screwed into the arms, which is why assembly comes after it.
 
@@ -32,9 +34,21 @@ Do the chapters in order. The servo IDs in chapter 4 are much easier to set **be
 <li><div><a href="05-assembly.html">Assemble the arms</a><span>Build both arms joint by joint and daisy-chain the servos.</span></div></li>
 <li><div><a href="06-calibration.html">Calibrate</a><span>Teach both arms the same zero point and joint ranges.</span></div></li>
 <li><div><a href="07-follow-me.html">Follow-me demo</a><span>Run teleoperation and wrap it in a demo script.</span></div></li>
+<li><div><a href="08-cameras.html">Cameras</a><span>Add three cameras with stable names and test them under load.</span></div></li>
+<li><div><a href="09-troubleshooting.html">Troubleshooting</a><span>Ports, servos, calibration, cameras.</span></div></li>
 </ol>
 
-Chapters 8 to 10 cover cameras, troubleshooting and the path to recording data and training.
+## Part 2: record and train
+
+<ol class="route" start="10">
+<li><div><a href="10-gripper.html">Gripper upgrades</a><span>Compare the free grip upgrades and fit one before recording.</span></div></li>
+<li><div><a href="11-task-kit.html">Task kit and workcell</a><span>Print four objects and two buckets, fix the scene, light and cameras.</span></div></li>
+<li><div><a href="12-recording.html">Record demonstrations</a><span>Plan the episodes, record with the leader arm, clean and merge.</span></div></li>
+<li><div><a href="13-training.html">Train a policy</a><span>Train ACT on the Spark, a desktop GPU or the cluster.</span></div></li>
+<li><div><a href="14-evaluation.html">Run and evaluate</a><span>Run the policy, score it with a fixed test, smooth its motion.</span></div></li>
+<li><div><a href="15-improving.html">Improve the policy</a><span>Turn failures into targeted data and corrections; move to stage 2.</span></div></li>
+<li><div><a href="16-roadmap.html">Roadmap</a><span>VLAs, simulation and video generation, in the order worth trying.</span></div></li>
+</ol>
 
 ## How the pieces connect
 
@@ -92,6 +106,7 @@ Each arm is a serial bus: one controller board, one power supply, six servos cha
 
 ## Decisions already made
 
-- **First iteration on the Spark.** Arms, recording, training and inference all run on one Linux machine.
-- **Larger training runs later on the Slurm cluster.** Chapter 10 outlines the hand-over.
+- **The Spark drives the robot.** Arms, cameras, recording and running policies all happen on the DGX Spark; no Raspberry Pi in between.
+- **Training goes where it fits.** Small policies train on the Spark, medium ones on a desktop GPU, large ones on B300 nodes or the Slurm cluster (chapters 13 and 16).
+- **The guide states conclusions.** Experiment logs live in the repository's `lab/` folder; a result moves into a chapter once it is clear what to do differently.
 - **Windows is only kept as a tool.** Feetech's firmware updater runs only on Windows; you will rarely need it.
