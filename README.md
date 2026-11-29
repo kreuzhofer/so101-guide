@@ -38,3 +38,7 @@ The two arm images in `docs/assets/` come from [TheRobotStudio/SO-ARM100](https:
 `.github/workflows/build-site.yml` builds the site on every push and pull request. The compiled site is attached to each workflow run as the `site` artifact. The build runs in strict mode, so a broken link between chapters fails it.
 
 Every push to `main` also publishes the site to GitHub Pages. This needs one setting in the repository: under Settings → Pages, the source must be **GitHub Actions**.
+
+## License
+
+Everything in this repository is released under the [MIT License](LICENSE). The gripper renders of third-party designs in `docs/assets/training/` show parts that keep their own licenses (Apache-2.0, CERN-OHL-P-2.0); chapter 10 names the license and source of each.
