@@ -18,6 +18,7 @@ Status of each stage. A stage is done when its exit criterion is met and the con
 
 ## Open questions
 
+- Wrist camera: which boards are the three cameras (32 × 32 or 38 × 38 mm), and what is their hole spacing? A 38 × 38 board needs an adapter plate for the official wrist mounts.
 - Pin holes of the stock jaws are drilled at an angle (about 20° from the face normal). The TPU pads use short 0.8 mm pins for that reason. Check the fit on a real print.
 - Isaac Sim needs RT cores; confirm whether any cluster nodes besides B300 can run it, or keep simulation on the RTX 5090 PC.
 - Cluster: outbound internet from compute nodes? Container runtime (Enroot/Pyxis, Apptainer)?
