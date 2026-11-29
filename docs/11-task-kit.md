@@ -93,7 +93,7 @@ Light changes are the most common reason a working policy suddenly fails.
 | Top | `top` | Above the object zone, tilted about 45° towards the arm | The whole object zone and both buckets |
 | Side | `side` | Level with the table, to one side | Height: is the object lifted, is it above the bucket |
 
-Mount the top and side cameras rigidly, on a stand or a clamp arm that nobody touches. After the first recording session, do not move them again for this task.
+Mount the top and side cameras rigidly, on a stand or a clamp arm that nobody touches; the [Arca-Swiss holder](08-cameras.md#arca-swiss-camera-holder) fits tripods and clamp arms with Arca clamps. After the first recording session, do not move them again for this task.
 
 **The camera test:** record ten seconds and play it back. Could you do the task yourself, looking only at the three images? If not, move a camera before you record anything.
 
