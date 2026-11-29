@@ -14,7 +14,7 @@ This chapter adds three USB cameras, gives them stable names, and shows them liv
 
 A wrist camera plus one fixed camera is the common minimum for the SO-101. The third camera shows height, which the other two judge poorly. [Chapter 11](11-task-kit.md) gives the exact positions for the training task.
 
-Any UVC webcam works. This guide was planned with the 720p USB camera that Seeed Studio sells for the SO-101 (100° field of view, MJPEG at 30 frames per second).
+Any UVC webcam works. This guide uses three bare **32 × 32 mm USB camera modules** of the type the official SO-101 camera mounts are made for: the overhead mount names [this module](https://www.amazon.de/dp/B0CLRJZG8D) as its tested model. A bare board has no housing, so it needs a printed mount (below).
 
 !!! note "No depth camera needed"
     LeRobot supports Intel RealSense depth cameras, but none of the policies in LeRobot 0.7 uses the depth image. A RealSense only pays off for later experiments; better light and rigid mounts improve training more.
@@ -27,7 +27,7 @@ The wrist camera sits on the follower's wrist and looks along the jaws. The offi
 
 | Board | Typical camera | Fits the mounts below |
 | --- | --- | --- |
-| 32 × 32 mm | Most "32 × 32 UVC module" listings; the module in Seeed's SO-ARM101 Kit Pro | Yes. The mounts' holes are about 25 × 27 mm apart (measured from the STL files); compare with your board before printing. |
+| 32 × 32 mm | The module this guide uses, most "32 × 32 UVC module" listings, the module in Seeed's SO-ARM101 Kit Pro | Yes. All official 32 × 32 mounts, wrist and overhead, have the same hole pattern, about 25 × 27 mm (measured from the STL files); compare with your board before printing. |
 | 38 × 38 mm | Seeed "RGB USB Camera-100°-720P" (OV9732, SKU 100079619) | Not as printed. The board is larger than the mounting plate, so its holes do not line up. It needs an adapter plate or a mount made for its hole pattern. |
 
 <div class="arms" markdown>
