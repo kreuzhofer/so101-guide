@@ -108,5 +108,5 @@ Each arm is a serial bus: one controller board, one power supply, six servos cha
 
 - **The Spark drives the robot.** Arms, cameras, recording and running policies all happen on the DGX Spark; no Raspberry Pi in between.
 - **Training goes where it fits.** Small policies train on the Spark, medium ones on a desktop GPU, large ones on B300 nodes or the Slurm cluster (chapters 13 and 16).
-- **The guide states conclusions.** Experiment logs live in the repository's `lab/` folder; a result moves into a chapter once it is clear what to do differently.
+- **The guide states conclusions.** Experiment logs live in the repository's [`lab/`](https://github.com/kreuzhofer/so101-guide/tree/main/lab) folder; a result moves into a chapter once it is clear what to do differently.
 - **Windows is only kept as a tool.** Feetech's firmware updater runs only on Windows; you will rarely need it.

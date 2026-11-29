@@ -76,13 +76,13 @@ A rate near 60 Hz means the loop keeps up. A much lower rate points to a USB or 
 
 ## Demo script
 
-The repository contains `follow-me.sh`, which starts the demo with one command:
+The repository contains [`follow-me.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/follow-me.sh), which starts the demo with one command:
 
 ```bash
 ~/so101-guide/follow-me.sh
 ```
 
-It loads `env.sh`, checks that both arms are plugged in, and then runs the teleoperation command from above. If a board is missing it stops with `Not connected: …` and does not start.
+It loads [`env.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/env.sh), checks that both arms are plugged in, and then runs the teleoperation command from above. If a board is missing it stops with `Not connected: …` and does not start.
 
 Extra options are passed through, for example `~/so101-guide/follow-me.sh --teleop_time_s=300`.
 

@@ -64,7 +64,7 @@ The two arms were calibrated in different middle poses. Calibrate both again, on
 
 ### LeRobot asks to calibrate although you already did
 
-The ID on the command line does not match the file name. Check that `--robot.id` and `--teleop.id` are the values from `env.sh`, and that the files from [chapter 6](06-calibration.md#where-the-calibration-is-stored) exist. Restore them from your backup if needed.
+The ID on the command line does not match the file name. Check that `--robot.id` and `--teleop.id` are the values from [`env.sh`](https://github.com/kreuzhofer/so101-guide/blob/main/env.sh), and that the files from [chapter 6](06-calibration.md#where-the-calibration-is-stored) exist. Restore them from your backup if needed.
 
 ## Teleoperation
 

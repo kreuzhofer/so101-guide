@@ -53,11 +53,11 @@ Six flat pads, 1.5 mm thick, one for each step of the two gripping faces. Their 
 
 | File | Use |
 | --- | --- |
-| `hardware/gripper-pads/so101_tpu_jaw_pads.3mf` | All six pads, ready for the slicer |
-| `hardware/gripper-pads/so101_tpu_jaw_pads.stl` | The same as one STL |
-| `hardware/gripper-pads/stl/Pad_*.stl` | One file per pad |
-| `hardware/gripper-pads/so101_tpu_jaw_pads.sc` | SolidCraft source with editable parameters |
-| `hardware/gripper-pads/so101_tpu_jaw_pads.step` | For other CAD programs |
+| [`hardware/gripper-pads/so101_tpu_jaw_pads.3mf`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/gripper-pads/so101_tpu_jaw_pads.3mf) | All six pads, ready for the slicer |
+| [`hardware/gripper-pads/so101_tpu_jaw_pads.stl`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/gripper-pads/so101_tpu_jaw_pads.stl) | The same as one STL |
+| [`hardware/gripper-pads/stl/Pad_*.stl`](https://github.com/kreuzhofer/so101-guide/tree/main/hardware/gripper-pads/stl) | One file per pad |
+| [`hardware/gripper-pads/so101_tpu_jaw_pads.sc`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/gripper-pads/so101_tpu_jaw_pads.sc) | SolidCraft source with editable parameters |
+| [`hardware/gripper-pads/so101_tpu_jaw_pads.step`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/gripper-pads/so101_tpu_jaw_pads.step) | For other CAD programs |
 
 **Print settings:** TPU 95A, grooved side down on the bed, as in the file. 0.2 mm layers, 100 % infill, no supports, slow speed (about 20 to 30 mm/s) as usual for TPU.
 
