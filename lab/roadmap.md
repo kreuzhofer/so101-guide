@@ -19,6 +19,7 @@ Status of each stage. A stage is done when its exit criterion is met and the con
 ## Open questions
 
 - Wrist camera: the cameras are 32 × 32 mm modules (Amazon B0CLRJZG8D, the overhead mount's tested model). Confirm on the first print that their holes match the mounts' measured 25 × 27 mm pattern.
+- Arca-Swiss camera holder: check on the first print that the 37.6 mm dovetail clamps firmly without play in the tripod and clamp-arm clamps, and that the board fits the bosses.
 - TPU pads: check on a real print that the flat pads stay on with VHB tape, and that F4 and M3 do not peel at the tips.
 - Isaac Sim needs RT cores; confirm whether any cluster nodes besides B300 can run it, or keep simulation on the RTX 5090 PC.
 - Cluster: outbound internet from compute nodes? Container runtime (Enroot/Pyxis, Apptainer)?

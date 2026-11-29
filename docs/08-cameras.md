@@ -74,7 +74,40 @@ If you replaced the wrist part or took the gripper servo out, check the follower
 
 ## Top and side cameras
 
-The top and side cameras need a rigid stand that nobody bumps; their positions for the training task are in [chapter 11](11-task-kit.md). Options:
+The top and side cameras need a rigid stand that nobody bumps; their positions for the training task are in [chapter 11](11-task-kit.md). This guide uses tripods and clamp arms with Arca-Swiss quick-release clamps, so the bare camera boards get a printed holder with an Arca-Swiss dovetail.
+
+### Arca-Swiss camera holder
+
+<div class="arms" markdown>
+<figure markdown>
+![Arca-Swiss camera holder from the front: an upright plate with a square lens opening on a dovetail foot](assets/cameras/arca-mount-front.png)
+<figcaption><strong>Front</strong> · The lens looks through the opening.</figcaption>
+</figure>
+<figure markdown>
+![Arca-Swiss camera holder from behind: four screw bosses for the camera board and a hex nut pocket in the foot](assets/cameras/arca-mount-back.png)
+<figcaption><strong>Back</strong> · Camera board on the four bosses; nut pocket for a 1/4″ tripod screw.</figcaption>
+</figure>
+</div>
+
+A 44 × 42 mm plate holds the 32 × 32 mm board on four bosses, with the lens through an 18 mm opening. The foot is a 45 mm long Arca-Swiss dovetail that clamps directly in any Arca clamp, so the tripod head or ball head sets the angle (about 45° down for the top camera, level for the side camera). A hex pocket under the foot takes a 1/4″-20 nut, so the holder also fits a plain tripod screw.
+
+| File | Use |
+| --- | --- |
+| [`hardware/arca-camera-mount/so101_arca_camera_mount.stl`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/arca-camera-mount/so101_arca_camera_mount.stl) / [`.3mf`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/arca-camera-mount/so101_arca_camera_mount.3mf) | For the slicer |
+| [`hardware/arca-camera-mount/so101_arca_camera_mount.step`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/arca-camera-mount/so101_arca_camera_mount.step) | For other CAD programs |
+| [`hardware/arca-camera-mount/so101_arca_camera_mount.sc`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/arca-camera-mount/so101_arca_camera_mount.sc) | SolidCraft source with all sizes as parameters |
+
+**Print:** PLA or PETG, standing on the dovetail as in the file, no supports. Use 4 perimeters and about 40 % infill: the clamp presses on the dovetail flanks.
+
+**Assembly:**
+
+1. Optionally press a 1/4″-20 hex nut into the pocket from above, before mounting the camera.
+2. Put the camera board on the bosses from behind, lens through the opening, and fix it with four M2 screws (the servo screws work).
+3. Clamp the dovetail in the Arca clamp. Tighten firmly but not hard: the dovetail is plastic.
+
+The dovetail is 37.6 mm wide, 0.2 mm per side under the nominal 38 mm, so it slides into screw clamps easily. A lever clamp set for metal plates may need readjusting. The board's hole spacing (24.6 × 27 mm) is the one measured from the official 32 × 32 mounts. Both are parameters (`arca_w`, `hole_x`, `hole_z`) in the SolidCraft file. This holder is a new design for this guide and has not been printed yet.
+
+### Other stands
 
 - A desk clamp arm or a small tripod with a ball head. Seeed sells a [camera mount for the SO-101](https://www.seeedstudio.com/Robot-Arm-Camera-Mount-for-LeRobot-SO-10%26reBot-B601-p-7003.html) built this way (aluminium profile, ball head, 1/4″ thread).
 - The official printable [overhead mount for 32 × 32 modules](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/Overhead_Cam_Mount_32x32_UVC_Module), which puts the camera straight above the workspace on a printed base under the follower; a [webcam version](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/Overhead_Cam_Mount_Webcam) exists too. It looks straight down rather than at 45°, so it gives a different view from the one chapter 11 uses.

@@ -30,6 +30,15 @@ Options A and B keep the stock geometry, so the gripper calibration and the arm'
 
 The official hardware repository recommends 3M anti-slip tape for more friction. Cut it to the shape of each gripping face: the inner face of the fixed finger and the inner face of the moving jaw. Both faces are stepped; follow the steps rather than bridging them.
 
+The repository does not name a specific product. 3M Safety-Walk anti-slip tape, 25 mm (1 inch) wide, comes in two surfaces that suit a gripper:
+
+| Surface | Grips | amazon.com | amazon.de |
+| --- | --- | --- | --- |
+| Coarse, mineral grit (general purpose) | Strongest grip on hard, smooth objects such as printed parts; scratches soft surfaces | [3M Safety-Walk Indoor/Outdoor Tread, gray, 1 in × 15 ft](https://www.amazon.com/dp/B00006IF7M) | [3M Safety-Walk Universal 610, black, 25.4 mm × 1 m](https://www.amazon.de/dp/B07Q351KT3) |
+| Fine, rubbery (resilient, for wet areas) | Softer grip without abrasion; better for delicate objects | [3M Safety-Walk Tread for Bath and Shower, white, 1 in × 15 ft](https://www.amazon.com/dp/B07NP4F5TD) | [3M Safety-Walk Nasszone fein, transparent, 25 mm (SW3TR25)](https://www.amazon.de/dp/B0049MK2Z8) |
+
+Each gripping face needs only a few centimetres, so the smallest roll lasts for many replacements. Prices and pack sizes vary a lot between sellers; check the listing before ordering. For the task kit in [chapter 11](11-task-kit.md), start with the coarse tape.
+
 - Clean the faces with isopropyl alcohol first.
 - Leave the rounded tips bare, or the tape peels from there.
 - Replace the tape when it gets shiny; worn tape grips worse than bare PLA.
