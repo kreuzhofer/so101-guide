@@ -14,10 +14,72 @@ This chapter adds three USB cameras, gives them stable names, and shows them liv
 
 A wrist camera plus one fixed camera is the common minimum for the SO-101. The third camera shows height, which the other two judge poorly. [Chapter 11](11-task-kit.md) gives the exact positions for the training task.
 
-Any UVC webcam works. This guide was planned with the 720p USB camera that Seeed Studio sells for the SO-101 (100° field of view, MJPEG at 30 frames per second). The hardware repository has printable [wrist and overhead camera mounts](https://github.com/TheRobotStudio/SO-ARM100#optional-hardware), including mounts for the 32 × 32 mm camera modules.
+Any UVC webcam works. This guide uses three bare **32 × 32 mm USB camera modules** of the type the official SO-101 camera mounts are made for: the overhead mount names [this module](https://www.amazon.de/dp/B0CLRJZG8D) as its tested model. A bare board has no housing, so it needs a printed mount (below).
 
 !!! note "No depth camera needed"
     LeRobot supports Intel RealSense depth cameras, but none of the policies in LeRobot 0.7 uses the depth image. A RealSense only pays off for later experiments; better light and rigid mounts improve training more.
+
+## Mount the wrist camera
+
+The wrist camera sits on the follower's wrist and looks along the jaws. The official hardware repository has three printable mounts for bare camera boards, all made for **32 × 32 mm USB camera modules** fixed with four M2 screws.
+
+**First, check your camera board.** Measure the board and the distance between its screw holes, centre to centre:
+
+| Board | Typical camera | Fits the mounts below |
+| --- | --- | --- |
+| 32 × 32 mm | The module this guide uses, most "32 × 32 UVC module" listings, the module in Seeed's SO-ARM101 Kit Pro | Yes. All official 32 × 32 mounts, wrist and overhead, have the same hole pattern, about 25 × 27 mm (measured from the STL files); compare with your board before printing. |
+| 38 × 38 mm | Seeed "RGB USB Camera-100°-720P" (OV9732, SKU 100079619) | Not as printed. The board is larger than the mounting plate, so its holes do not line up. It needs an adapter plate or a mount made for its hole pattern. |
+
+<div class="arms" markdown>
+<figure markdown>
+![Hex-nut wrist camera mount: an angled bracket with a camera plate on one side and two M3 holes on the other](assets/cameras/wrist-mount-hexnut.png)
+<figcaption><strong>A. Hex-nut mount (SO-101)</strong> · Add-on bracket. TheRobotStudio/SO-ARM100, Apache-2.0.</figcaption>
+</figure>
+<figure markdown>
+![Integrated wrist camera mount: a replacement wrist part with the fixed finger and a camera plate in one piece](assets/cameras/wrist-mount-integrated.png)
+<figcaption><strong>B. Integrated mount</strong> · Replaces the wrist part. Conor McGartoll & Philip Fung, TheRobotStudio/SO-ARM100, Apache-2.0.</figcaption>
+</figure>
+<figure markdown>
+![Plug-on wrist camera mount: a camera plate on an arm that plugs into the gripper](assets/cameras/wrist-mount-plug.png)
+<figcaption><strong>C. Plug-on mount</strong> · Made for the SO-100. TheRobotStudio/SO-ARM100, Apache-2.0.</figcaption>
+</figure>
+</div>
+
+| | A. Hex-nut mount | B. Integrated mount | C. Plug-on mount |
+| --- | --- | --- | --- |
+| Files | [`SO-ARM101_camera_wrist_mount.stl`](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module) (STEP included) | [`Wrist_Cam_Mount_32x32_UVC_Module_SO101.stl`](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/Wrist_Cam_Mount_32x32_UVC_Module) | [`SO-ARM100_Plug_camera.stl`](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/Wrist_Cam_Plug_Mount_32x32_UVC_Module) (STEP included) |
+| How it attaches | Two M3 × 8 mm screws into two M3 nuts in the hex recesses of the stock wrist part | Replaces the stock wrist part (`Wrist_Roll_Follower_SO101`) | Plugs into the gripper and is held with M2 screws |
+| Screws | 2 × M3 × 8, 2 × M3 nuts, 4 × M2 for the camera | 4 × M2 for the camera | 8 × M2 |
+| Work | Take the gripper servo out to insert the nuts | Take the wrist apart and rebuild it on the new part | None on the arm |
+| Choose it when | You keep the stock wrist part: **the default for the SO-101** | You reprint the wrist anyway | Only for an SO-100; the fit on the SO-101 is not documented |
+
+The M2 screws are the small ones left over from the Feetech servos.
+
+**Print:** PLA, as oriented in the file, with tree supports and about 40 % infill, so the camera does not wobble.
+
+**Assembly of mount A:**
+
+1. Remove the gripper servo (motor 6) from the wrist part. The moving jaw can stay on the servo.
+2. Press the two M3 nuts into the hex recesses of the wrist part.
+3. Put the servo back with its original screws.
+4. Fix the mount with the two M3 × 8 mm screws.
+5. Screw the camera board to the plate with four M2 screws, lens through the opening.
+
+**Then:** route the camera cable along the arm with some slack at every joint, and move the arm through its full range by hand once to check that the cable never pulls. Focus the lens by hand: it ships blurry. Turn it until the jaws look sharp in the live view later in this chapter, then leave it.
+
+!!! warning "Grippers that replace the wrist part"
+    Mount B replaces the same part as the Compliant Gripper and the soft fin-ray gripper in [chapter 10](10-gripper.md), so it cannot be combined with them. Mount A needs the nut recesses of the stock wrist part; check that a replacement wrist part has them before relying on it. Settle gripper and camera mount together, before the first recording: the policy learns the exact view of the wrist camera.
+
+If you replaced the wrist part or took the gripper servo out, check the follower calibration ([chapter 6](06-calibration.md)) before recording.
+
+## Top and side cameras
+
+The top and side cameras need a rigid stand that nobody bumps; their positions for the training task are in [chapter 11](11-task-kit.md). Options:
+
+- A desk clamp arm or a small tripod with a ball head. Seeed sells a [camera mount for the SO-101](https://www.seeedstudio.com/Robot-Arm-Camera-Mount-for-LeRobot-SO-10%26reBot-B601-p-7003.html) built this way (aluminium profile, ball head, 1/4″ thread).
+- The official printable [overhead mount for 32 × 32 modules](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/Overhead_Cam_Mount_32x32_UVC_Module), which puts the camera straight above the workspace on a printed base under the follower; a [webcam version](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/Overhead_Cam_Mount_Webcam) exists too. It looks straight down rather than at 45°, so it gives a different view from the one chapter 11 uses.
+
+The SO-ARM100 repository also has wrist mounts for RealSense D405 and D435 cameras and for a Vinmooog webcam, under [Optional hardware](https://github.com/TheRobotStudio/SO-ARM100#optional-hardware).
 
 ## Connect the cameras
 
@@ -105,6 +167,8 @@ No disconnect lines, and the viewer kept updating at the full rate: the setup is
 
 ## Checklist
 
+- [ ] Wrist camera board fits the mount; mount printed and fixed, cable free through the full range of motion
+- [ ] Wrist camera lens focused on the jaws
 - [ ] All three cameras listed by `lerobot-find-cameras opencv`
 - [ ] Stable `by-path` names written into `env.local.sh`, cables labelled
 - [ ] `echo "$CAMERAS"` shows three cameras with your paths

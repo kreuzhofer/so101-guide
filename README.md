@@ -41,4 +41,4 @@ Every push to `main` also publishes the site to GitHub Pages. This needs one set
 
 ## License
 
-Everything in this repository is released under the [MIT License](LICENSE). The gripper renders of third-party designs in `docs/assets/training/` show parts that keep their own licenses (Apache-2.0, CERN-OHL-P-2.0); chapter 10 names the license and source of each.
+Everything in this repository is released under the [MIT License](LICENSE). The renders of third-party grippers and camera mounts in `docs/assets/training/` and `docs/assets/cameras/` show parts that keep their own licenses (Apache-2.0, CERN-OHL-P-2.0); chapters 8 and 10 name the license and source of each.
