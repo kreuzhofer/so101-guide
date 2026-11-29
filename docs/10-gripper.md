@@ -10,7 +10,7 @@ The stock jaws are printed PLA: hard and smooth. Smooth plastic objects slip out
 | Option | What changes | Material | Extra parts | Effort |
 | --- | --- | --- | --- | --- |
 | [A. Grip tape](#a-grip-tape-on-the-stock-jaws) | Nothing is replaced | Anti-slip tape | Tape | Minutes |
-| [B. TPU jaw pads](#b-tpu-jaw-pads-from-this-guide) | Six pads on the stock jaws | TPU 95A | Thin double-sided tape | One short print |
+| [B. TPU jaw pads](#b-tpu-jaw-pads-from-this-guide) | Seven pads on the stock jaws | TPU 95A | Thin double-sided tape | One short print |
 | [C. Compliant Gripper](#c-compliant-gripper-official) | Both jaw parts, same shape | TPU 95A | None | Two long TPU prints |
 | [D. Soft fin-ray fingers](#d-soft-fin-ray-fingers-xlerobot) | Both jaws, new finger shape | PLA base, TPU 95A fingers | 2 × M3 screws | One PLA and one TPU print |
 | [E. Parallel gripper](#e-parallel-gripper-robonine) | Whole gripper, new mechanism | PLA | Rods, bearings, screws | A weekend |
@@ -38,8 +38,8 @@ The official hardware repository recommends 3M anti-slip tape for more friction.
 
 <div class="arms" markdown>
 <figure markdown>
-![Three TPU pads on the fixed finger](assets/training/pads-fixed-jaw.png)
-<figcaption><strong>Fixed finger</strong> · pads F1 to F3, base to tip.</figcaption>
+![Four TPU pads on the fixed finger](assets/training/pads-fixed-jaw.png)
+<figcaption><strong>Fixed finger</strong> · pads F1 to F4, base to tip.</figcaption>
 </figure>
 <figure markdown>
 ![Three TPU pads on the moving jaw](assets/training/pads-moving-jaw.png)
@@ -47,33 +47,31 @@ The official hardware repository recommends 3M anti-slip tape for more friction.
 </figure>
 </div>
 
-Six flat pads, 1.5 mm thick, one for each step of the two gripping faces. Their outlines were measured from the stock STL files, so they cover each face with a 0.25 mm margin. Grooves across the front resist objects sliding out of the jaws. Small pins on the back locate each pad in the row of 1.5 mm holes that the stock jaws already have.
+Seven flat pads, 1.5 mm thick, one for each step of the two gripping faces: four on the fixed finger, three on the moving jaw. Their outlines were measured from the stock STL files, so they cover each face with a 0.25 mm margin. Grooves across the front resist objects sliding out of the jaws. The back is completely flat and is glued to the jaw.
 
-![The six pads laid out for printing, grooved side down](assets/training/pads-print-layout.png)
+![The seven pads laid out for printing, flat side down](assets/training/pads-print-layout.png)
 
 | File | Use |
 | --- | --- |
-| [`hardware/gripper-pads/so101_tpu_jaw_pads.3mf`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/gripper-pads/so101_tpu_jaw_pads.3mf) | All six pads, ready for the slicer |
+| [`hardware/gripper-pads/so101_tpu_jaw_pads.3mf`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/gripper-pads/so101_tpu_jaw_pads.3mf) | All seven pads, ready for the slicer |
 | [`hardware/gripper-pads/so101_tpu_jaw_pads.stl`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/gripper-pads/so101_tpu_jaw_pads.stl) | The same as one STL |
 | [`hardware/gripper-pads/stl/Pad_*.stl`](https://github.com/kreuzhofer/so101-guide/tree/main/hardware/gripper-pads/stl) | One file per pad |
 | [`hardware/gripper-pads/so101_tpu_jaw_pads.sc`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/gripper-pads/so101_tpu_jaw_pads.sc) | SolidCraft source with editable parameters |
 | [`hardware/gripper-pads/so101_tpu_jaw_pads.step`](https://github.com/kreuzhofer/so101-guide/blob/main/hardware/gripper-pads/so101_tpu_jaw_pads.step) | For other CAD programs |
 
-**Print settings:** TPU 95A, grooved side down on the bed, as in the file. 0.2 mm layers, 100 % infill, no supports, slow speed (about 20 to 30 mm/s) as usual for TPU.
+**Print settings:** TPU 95A, flat side down on the bed, as in the file. 0.2 mm layers, 100 % infill, no supports, slow speed (about 20 to 30 mm/s) as usual for TPU.
 
 **Fitting:**
 
 1. Clean both gripping faces with isopropyl alcohol.
-2. Put a piece of thin double-sided tape (VHB type) on the back of each pad and cut it around the pins. CA glue holds TPU less well.
-3. Press each pad on its step, pins in the holes. F1 is the widest pad and goes at the base of the fixed finger; M3 is the pointed one and goes on the tip of the moving jaw.
+2. Put a piece of thin double-sided tape (VHB type) on the flat back of each pad and trim it to the outline. CA glue holds TPU less well.
+3. Press each pad on its step, with its edges inside the edges of the step. F1 is the widest pad and goes at the base of the fixed finger, F4 and M3 are the rounded ones for the two tips.
 4. Close the gripper by hand and check that no pad edge catches the other jaw.
-
-The pins are 1.2 mm wide and 0.8 mm long. The holes in the stock jaws are drilled at a slight angle, so a pin may need a firm push. If one breaks off, the tape still holds the pad.
 
 !!! note "Recalibrate after fitting pads"
     The pads make both jaws 1.5 mm thicker, so the gripper closes about 3 mm earlier. Run the follower calibration from [chapter 6](06-calibration.md) again, so that "closed" means pads touching.
 
-The pad thickness, pin size and groove size are parameters of the SolidCraft design. To make thicker or softer pads, change `pad_t` and export again. These pads are a new design for this guide and have not been tested on a real arm yet.
+The pad thickness and groove size are parameters of the SolidCraft design. To make thicker or softer pads, change `pad_t` and export again. These pads are a new design for this guide and have not been tested on a real arm yet.
 
 ## C. Compliant Gripper (official)
 
